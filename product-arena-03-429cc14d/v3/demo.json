@@ -1,0 +1,35 @@
+{
+  "manuscript": "Prior work [7]. Again [2].",
+  "references": [
+    {
+      "id": "r1",
+      "doi": "10.1234/demo",
+      "title": "Synthetic methods",
+      "year": 2025
+    },
+    {
+      "id": "r2",
+      "doi": "https://doi.org/10.1234/DEMO",
+      "title": "Synthetic methods",
+      "year": 2025
+    }
+  ],
+  "citations": [
+    {
+      "start": 11,
+      "end": 14,
+      "text": "[7]",
+      "ref_ids": [
+        "r2"
+      ]
+    },
+    {
+      "start": 22,
+      "end": 25,
+      "text": "[2]",
+      "ref_ids": [
+        "r1"
+      ]
+    }
+  ]
+}

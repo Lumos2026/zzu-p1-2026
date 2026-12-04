@@ -1,0 +1,26 @@
+{
+  "sentences": [
+    {
+      "id": "s1",
+      "locator": "methods.md:p1",
+      "text": "At 5 mg, the response may rise [2]."
+    },
+    {
+      "id": "s2",
+      "locator": "methods.md:p2",
+      "text": "The condition was unchanged."
+    }
+  ],
+  "revisions": [
+    {
+      "id": "s1",
+      "text": "The response may increase at 5 mg [2].",
+      "type": "clarity",
+      "reason": "Moves the treatment condition after the main verb."
+    },
+    {
+      "id": "s2",
+      "text": "The condition was unchanged."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "spans": [
+    {
+      "id": "e1",
+      "document": "config.yaml",
+      "locator": "line 4",
+      "text": "batch: 32"
+    },
+    {
+      "id": "e2",
+      "document": "train.log",
+      "locator": "line 8",
+      "text": "effective batch size 16"
+    }
+  ],
+  "parameters": [
+    {
+      "id": "p1",
+      "run": "r1",
+      "phase": "train",
+      "field": "batch",
+      "kind": "configured",
+      "value": 32,
+      "evidence": [
+        {
+          "span": "e1",
+          "quote": "batch: 32"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "run": "r1",
+      "phase": "train",
+      "field": "batch",
+      "kind": "observed",
+      "value": 16,
+      "evidence": [
+        {
+          "span": "e2",
+          "quote": "effective batch size 16"
+        }
+      ]
+    }
+  ],
+  "required": [
+    {
+      "run": "r1",
+      "phase": "train",
+      "field": "batch",
+      "observed_required": true
+    }
+  ]
+}

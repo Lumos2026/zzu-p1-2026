@@ -1,0 +1,61 @@
+{
+  "required_roles": [
+    "prior_work",
+    "gap",
+    "contribution"
+  ],
+  "spans": [
+    {
+      "id": "l1",
+      "kind": "literature",
+      "document": "prior.pdf",
+      "locator": "p4",
+      "text": "Only short inputs were evaluated."
+    },
+    {
+      "id": "r1",
+      "kind": "own_method",
+      "document": "method.md",
+      "locator": "section 1",
+      "text": "We implemented a long-input test."
+    }
+  ],
+  "claims": [
+    {
+      "id": "a",
+      "kind": "prior_work",
+      "sentence": "The prior study evaluated short inputs.",
+      "evidence": [
+        {
+          "span": "l1",
+          "quote": "Only short inputs were evaluated."
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "kind": "gap",
+      "sentence": "Evaluation on long inputs is unresolved by this study.",
+      "scope": "the cited study",
+      "reasoning": "The evaluated range excluded long inputs.",
+      "evidence": [
+        {
+          "span": "l1",
+          "quote": "Only short inputs were evaluated."
+        }
+      ]
+    },
+    {
+      "id": "c",
+      "kind": "contribution",
+      "sentence": "We implemented a long-input test.",
+      "state": "executed",
+      "evidence": [
+        {
+          "span": "r1",
+          "quote": "implemented a long-input test"
+        }
+      ]
+    }
+  ]
+}

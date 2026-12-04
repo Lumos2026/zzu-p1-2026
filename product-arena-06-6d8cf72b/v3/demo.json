@@ -1,0 +1,44 @@
+{
+  "required": [
+    "results",
+    "limitations"
+  ],
+  "spans": [
+    {
+      "id": "e1",
+      "document": "mock.pdf",
+      "locator": "p4 Table 1",
+      "text": "Group A: 8, group B: 5."
+    }
+  ],
+  "notes": [
+    {
+      "id": "n1",
+      "section": "Results",
+      "topic": "results",
+      "statement": "The difference is 3.",
+      "status": "derived",
+      "operation": "subtract",
+      "operands": [
+        "8",
+        "5"
+      ],
+      "value": "3",
+      "evidence": [
+        {
+          "span": "e1",
+          "quote": "Group A: 8, group B: 5."
+        }
+      ]
+    },
+    {
+      "id": "n2",
+      "section": "Discussion",
+      "topic": "limitations",
+      "statement": "The supplied excerpt does not report them.",
+      "status": "unreported",
+      "reason": "Discussion excerpt omits them.",
+      "search_scope": "Supplied section and appendix."
+    }
+  ]
+}

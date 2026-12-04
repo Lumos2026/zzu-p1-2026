@@ -1,0 +1,91 @@
+{
+  "allowed_predicates": [
+    "compares_to"
+  ],
+  "endpoint_types": {
+    "compares_to": [
+      "method",
+      "benchmark"
+    ]
+  },
+  "spans": [
+    {
+      "id": "s1",
+      "document": "paper-a.pdf",
+      "locator": "p4 Results",
+      "text": "Method A was compared with Benchmark B at 20 samples."
+    },
+    {
+      "id": "s2",
+      "document": "paper-b.pdf",
+      "locator": "p3 Methods",
+      "text": "At 20 samples, Method A was not compared with Benchmark B."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "m",
+      "type": "method",
+      "label": "Method A",
+      "evidence": [
+        {
+          "span": "s1",
+          "quote": "Method A"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "type": "benchmark",
+      "label": "Benchmark B",
+      "evidence": [
+        {
+          "span": "s1",
+          "quote": "Benchmark B"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "m",
+      "predicate": "compares_to",
+      "target": "b",
+      "scope": "20 samples",
+      "polarity": "asserted",
+      "evidence": [
+        {
+          "span": "s1",
+          "quote": "was compared with Benchmark B at 20 samples"
+        }
+      ]
+    },
+    {
+      "id": "e2",
+      "source": "m",
+      "predicate": "compares_to",
+      "target": "b",
+      "scope": "20 samples",
+      "polarity": "negated",
+      "evidence": [
+        {
+          "span": "s2",
+          "quote": "was not compared with Benchmark B"
+        }
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "id": "q1",
+      "source": "m",
+      "predicate": "compares_to"
+    },
+    {
+      "id": "q2",
+      "source": "b",
+      "target": "m"
+    }
+  ]
+}

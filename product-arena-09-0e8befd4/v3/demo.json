@@ -1,0 +1,26 @@
+{
+  "spans": [
+    {
+      "id": "e1",
+      "document": "synthetic.pdf",
+      "locator": "p2 Results",
+      "text": "Under protocol X, group A had a higher mean than group B."
+    }
+  ],
+  "assertions": [
+    {
+      "id": "a",
+      "subject": "group A",
+      "predicate": "has higher mean than",
+      "object": "group B",
+      "scope": "protocol X",
+      "confidence_basis": "Direct statement in supplied results.",
+      "evidence": [
+        {
+          "span": "e1",
+          "quote": "group A had a higher mean than group B"
+        }
+      ]
+    }
+  ]
+}
