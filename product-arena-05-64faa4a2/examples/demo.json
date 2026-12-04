@@ -1,0 +1,27 @@
+{
+  "case_id": "demo-synthetic",
+  "status": "success",
+  "sections": {
+    "setup": "我们在 8×A100 40GB 上训练，PyTorch 2.1.0 + CUDA 12.1。",
+    "procedure": "先行预训练 10 epoch，再在下游任务微调 3 epoch。",
+    "training": "AdamW，lr 3e-4，batch 32（梯度累积 2）。",
+    "evaluation": "BLEU / chrF，3 个种子取均值与标准差。",
+    "limitations": "序列长度 > 4096 时显存占用随长度平方增长，超过 8192 无法单卡训练。"
+  },
+  "parameters": [
+    {"run": "main", "field": "learning_rate", "kind": "config", "value": "3e-4", "locator": "configs/base.yaml:l14", "note": "AdamW", "conflict": false},
+    {"run": "main", "field": "batch_size", "kind": "log", "value": "32", "locator": "logs/train.log:l88", "note": "实际生效", "conflict": false},
+    {"run": "main", "field": "batch_size", "kind": "config", "value": "64", "locator": "configs/base.yaml:l15", "note": "配置写 64，日志实际 32（梯度累积 2）", "conflict": true, "alternative": "32"}
+  ],
+  "reproducibility": {
+    "env": {"python": "3.10", "torch": "2.1.0", "cuda": "12.1"},
+    "seeds": [0, 1, 2],
+    "repeats": 3,
+    "commands": ["python train.py --config configs/base.yaml --seed 0"],
+    "data_splits": {"train": 8000, "val": 1000, "test": 1000, "split_by": "subject"}
+  },
+  "uncertainty": [{"field": "batch_size", "why": "配置与日志不一致，按日志写 32 并注明梯度累积"}],
+  "gaps": [{"what": "缺数据版本 commit", "impact": "无法确认划分可复现", "needs": "作者确认"}],
+  "sources": [{"file": "configs/base.yaml", "method": "逐键抽取"}, {"file": "logs/train.log", "method": "解析 epoch 行"}],
+  "change_log": [{"step": 2, "action": "发现 batch_size 冲突并标注"}]
+}

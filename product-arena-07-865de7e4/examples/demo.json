@@ -1,0 +1,21 @@
+{
+  "case_id": "demo-synthetic",
+  "status": "success",
+  "engine": "xelatex",
+  "commands": ["latexmk -xelatex -interaction=nonstopmode main.tex"],
+  "rounds": 3,
+  "exit_code": 0,
+  "pdf_exists": true,
+  "log": "This is XeTeX, Version 3.141592653-2.6-0.999995\nLaTeX2e <2023-11-01>\n(./main.tex\nLaTeX Font Info: ... okay.\n)\nOutput written on main.pdf (2 pages, 41234 bytes).",
+  "errors_fixed": [
+    {"type": "missing_package", "where": "main.tex:7", "root_cause": "未加载 booktabs，table 环境报 Undefined control sequence", "fix": "补 \\usepackage{booktabs}"},
+    {"type": "undefined_reference", "where": "main.tex:214", "root_cause": "同一 \\label 在两处重复定义，第二处覆盖第一处", "fix": "重命名为 tab:main / tab:ablation"}
+  ],
+  "warnings": [{"type": "overfull_hbox", "where": "Table 3", "action": "改用 tabularx 固定列宽"}],
+  "files": ["main.tex", "refs.bib", "main.pdf"],
+  "template": {"class": "article", "version": "2023-11", "packages": ["amsmath", "booktabs", "hyperref"]},
+  "uncertainty": [],
+  "gaps": [],
+  "sources": [{"file": "main.tex", "method": "合成示例，仅演示接口"}],
+  "change_log": [{"step": 2, "action": "首轮 2 个错误逐条修复后 exit 0"}]
+}

@@ -1,0 +1,16 @@
+{
+  "case_id": "demo-synthetic",
+  "status": "success",
+  "target_register": "journal_paper",
+  "polished_text": "We analyzed data from 12 subjects. Accuracy may reach 95% [7].",
+  "pairs": [
+    {"id": "s1.1", "before": "We performed an analysis of the data of 12 subjects.", "after": "We analyzed data from 12 subjects.", "type": "structure", "reason": "冗余名词化与冗余介词短语；12 subjects 为受保护字面量，原样保留", "locator": "p1.l2"},
+    {"id": "s1.2", "before": "Accuracy may reach 95% [7].", "after": "Accuracy may reach 95% [7].", "type": "no_change", "reason": "语法与语域已合规，may 与 [7] 保持原样", "locator": "p1.l3"}
+  ],
+  "termbase": [{"source_term": "spike sorting", "target_term": "spike sorting", "note": "全篇统一写法，缩写 SS 首次出现已展开"}],
+  "risk_notes": [{"id": "s1.2", "issue": "may 表可能性", "action": "保留 may，未升格为 will"}],
+  "uncertainty": [],
+  "gaps": [],
+  "sources": [{"file": "abstract.txt", "pages": "1", "method": "合成示例，仅演示接口"}],
+  "change_log": [{"step": 2, "action": "术语回扫，统一 1 处"}]
+}

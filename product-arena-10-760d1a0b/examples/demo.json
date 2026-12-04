@@ -1,0 +1,20 @@
+{
+  "case_id": "demo-synthetic",
+  "status": "success",
+  "nodes": [
+    {"id": "method:continuity-reorder", "type": "method", "label": "Sentence-continuity reorder", "aliases": ["continuity reorder", "CR"], "mentions": [{"paper": "p1", "locator": "p4, Sec. 3.2", "surface": "continuity-based reordering"}]},
+    {"id": "method:rule-based", "type": "method", "label": "Rule-based layout parser", "aliases": ["rule-based"], "mentions": [{"paper": "p1", "locator": "p2, Sec. 1", "surface": "rule-based"}]},
+    {"id": "metric:order-accuracy", "type": "metric", "label": "Order accuracy", "aliases": ["accuracy"], "mentions": [{"paper": "p1", "locator": "p6, Table 3", "surface": "Accuracy"}]}
+  ],
+  "edges": [
+    {"source": "method:continuity-reorder", "predicate": "outperforms", "target": "method:rule-based", "scope": "120-page two-column test set", "locator": "p6, Table 3", "evidence": "Ours 91.2 vs Rule-based 78.4", "claim_type": "direct"},
+    {"source": "method:continuity-reorder", "predicate": "evaluated_on", "target": "metric:order-accuracy", "scope": "test split", "locator": "p6, Sec. 4.2", "evidence": "we report order accuracy", "claim_type": "direct"}
+  ],
+  "merges": [{"into": "method:continuity-reorder", "merged": ["CR", "continuity-based reordering"], "basis": "p4 首次出现时给出缩写定义"}],
+  "disambiguation": [],
+  "queries": [{"question": "哪种方法在长文档顺序恢复上更好？", "answer": "continuity-reorder 在 120 页测试集上优于 rule-based（91.2 vs 78.4）", "supported_by": ["method:continuity-reorder|outperforms|method:rule-based"], "status": "answered"}],
+  "uncertainty": [],
+  "gaps": [],
+  "sources": [{"file": "p1.pdf", "pages": "1-8", "method": "合成示例，仅演示接口"}],
+  "change_log": [{"step": 3, "action": "合并重复边并保留双出处"}]
+}

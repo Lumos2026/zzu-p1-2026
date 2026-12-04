@@ -1,0 +1,21 @@
+{
+  "case_id": "demo-synthetic",
+  "status": "success",
+  "paper": {"title": "Synthetic Two-Column Layout Study", "authors": ["Demo A"], "year": 2024, "pages": 8},
+  "skeleton": [
+    {"section": "1", "title": "Introduction", "page": 1},
+    {"section": "3", "title": "Method", "page": 4},
+    {"section": "4", "title": "Experiments", "page": 6}
+  ],
+  "notes": [
+    {"section": "3", "claim": "句子连续性可修复跨栏顺序", "evidence": "120 页测试集上顺序准确率 91%", "conditions": "仅双栏且存在通栏元素的版面", "locators": ["p4"], "status": "reported", "tags": ["method", "layout"]},
+    {"section": "4", "claim": "相对基线提升 16.3%", "evidence": "91.2 vs 78.4", "conditions": "同一测试集", "locators": ["p4", "p6"], "status": "derived", "expression": "(91.2 - 78.4) / 78.4 = 16.3%"},
+    {"section": "4.2", "claim": "两处报告的基线值不一致", "evidence": "p3 正文 78.4，Table 3 为 76.2", "conditions": null, "locators": ["p3", "p7"], "status": "conflict", "expression": "78.4 (p3) vs 76.2 (Table 3, p7)"}
+  ],
+  "questions": ["若版面无通栏元素，顺序判定的退化幅度未报告"],
+  "reusable": [{"sentence": "句子连续性可用于跨栏顺序修复", "locators": ["p4"]}],
+  "uncertainty": [],
+  "gaps": [],
+  "sources": [{"file": "demo.pdf", "pages": "1-8", "method": "合成示例，仅演示接口"}],
+  "change_log": [{"step": 3, "action": "发现基线值冲突并标注"}]
+}

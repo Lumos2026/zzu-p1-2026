@@ -1,0 +1,21 @@
+{
+  "case_id": "demo-synthetic",
+  "status": "success",
+  "source_lang": "en",
+  "target_lang": "zh",
+  "expected_ids": ["s1", "s2", "s3"],
+  "termbase": [
+    {"source_term": "spike sorting", "target_term": "锋电位分类", "abbr": null, "first_occurrence": "s1", "note": "领域惯用译名"},
+    {"source_term": "attention head", "target_term": "注意力头", "abbr": null, "first_occurrence": "s3", "note": "领域惯用译名"}
+  ],
+  "segments": [
+    {"id": "s1", "source": "Spike sorting was run on 32 channels (Fig. 2).", "target": "锋电位分类在 32 个通道上运行（图 2）。", "status": "ok", "locator": "p1.p1", "terms": ["spike sorting"], "notes": ""},
+    {"id": "s2", "source": "Accuracy may reach 95% [7].", "target": "准确率可能达到 95% [7]。", "status": "ok", "locator": "p1.p2", "terms": [], "notes": "may 保留弱限定"},
+    {"id": "s3", "source": "Each layer uses 8 attention heads.", "target": "每层使用 8 个注意力头。", "status": "ok", "locator": "p2.p1", "terms": ["attention head"], "notes": ""}
+  ],
+  "untranslated": [],
+  "uncertainty": [],
+  "gaps": [],
+  "sources": [{"file": "in.txt", "pages": "1-2", "method": "合成示例，仅演示接口"}],
+  "change_log": [{"step": 2, "action": "术语锁定后回填 1 处"}]
+}

@@ -1,0 +1,20 @@
+{
+  "case_id": "demo-synthetic",
+  "status": "success",
+  "page_map": [
+    {"page": 1, "kind": "text", "columns": 2, "has_running_header": true, "has_page_number": true, "notes": "合成双栏页，Table 2 通栏"}
+  ],
+  "reading_order": [
+    {"page": 1, "order": 1, "block_id": "p1.b1", "kind": "title", "locator": "p1.top", "text_fingerprint": "Synthetic Two-Column Demo", "continues_from": null},
+    {"page": 1, "order": 2, "block_id": "p1.b2", "kind": "paragraph", "locator": "p1.c1.p1", "text_fingerprint": "Left column body begins", "continues_from": null},
+    {"page": 1, "order": 3, "block_id": "p1.b3", "kind": "paragraph", "locator": "p1.c2.p1", "text_fingerprint": "Right column continues", "continues_from": "p1.b2"}
+  ],
+  "target_elements": [
+    {"kind": "text_span", "page": 1, "locator": "p1.c2.p1", "value": "右栏讨论训练稳定性", "source_kind": "body_text"},
+    {"kind": "table_cell", "page": 1, "locator": "p1.t2.r1.c3", "table": "Table 2", "row": "1", "column": "SE", "row_path": ["Method", "Ours"], "column_path": ["Metric", "SE"], "value": "0.42", "unit": "BLEU", "footnote_ref": "a", "source_kind": "table_text"}
+  ],
+  "gaps": [],
+  "uncertainty": [],
+  "sources": [{"file": "input.pdf", "pages": "1", "method": "pdftotext -layout + pdftoppm 目视核对"}],
+  "change_log": [{"step": 1, "action": "合成示例，仅用于演示接口"}]
+}

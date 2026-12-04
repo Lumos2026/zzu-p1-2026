@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+main.aux
+main.log
+main.out
+*.fls
+*.fdb_latexmk

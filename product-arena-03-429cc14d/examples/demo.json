@@ -1,0 +1,21 @@
+{
+  "case_id": "demo-synthetic",
+  "status": "success",
+  "style": "numeric",
+  "target_format": "GB/T 7714-2015",
+  "references": [
+    {"id": "ref001", "doi": "10.1000/xyz123", "title": "Attention is all you need", "authors": ["Vaswani A", "Shazeer N"], "year": 2017, "venue": "NeurIPS", "type": "C", "merged_from": [], "merge_reason": null},
+    {"id": "ref002", "doi": null, "title": "Spike sorting for 32 channels", "authors": ["Smith J"], "year": 2020, "venue": "J Neurosci Methods", "type": "J", "merged_from": [], "merge_reason": null}
+  ],
+  "uses": ["ref002", "ref001"],
+  "ordinals": {"ref002": 1, "ref001": 2},
+  "claims": [
+    {"claim_id": "c1", "sentence": "锋电位分类在多通道记录中常用", "refs": ["ref002"], "match_basis": "题名+年份匹配", "status": "matched"},
+    {"claim_id": "c2", "sentence": "自注意力在机器翻译上有效", "refs": ["ref001"], "match_basis": "DOI 直配", "status": "matched"}
+  ],
+  "unverified": [],
+  "uncertainty": [{"claim_id": "c1", "issue": "ref002 缺 DOI，合并判定仅靠题名与年份"}],
+  "gaps": [],
+  "sources": [{"file": "demo.bib + demo.md", "method": "合成示例，仅演示接口"}],
+  "change_log": [{"step": 4, "action": "按首次使用顺序重编号 2 处"}]
+}

@@ -1,0 +1,21 @@
+{
+  "case_id": "demo-synthetic",
+  "status": "success",
+  "sections": {
+    "background": "多栏文献解析仍是瓶颈[ref001]……",
+    "related_work": "现有方法分两类：依赖版面先验[ref001]，与端到端序列模型[ref003]……",
+    "gap": "前者在无版式假设的文档上退化[ref003]，后者未处理跨页续接[ref005]……",
+    "contributions": ["提出基于句子连续性的跨栏重排，在 Table 2 上把顺序准确率从 78% 提升到 91%"]
+  },
+  "claims": [
+    {"id": "c1", "kind": "background", "sentence": "多栏文献解析仍是瓶颈", "locators": ["ref001#p2"], "note": "该文报告 12% 串栏错误"},
+    {"id": "c2", "kind": "prior_work", "sentence": "X 方法依赖版面先验", "locators": ["ref003#sec3"], "note": "该文自述局限"},
+    {"id": "c3", "kind": "gap", "sentence": "尚无方法在不依赖版面先验时恢复跨栏顺序", "locators": ["ref003#sec3", "ref005#p7"], "note": "由两文局限合并推出"},
+    {"id": "c4", "kind": "contribution", "sentence": "提出句子连续性跨栏重排", "locators": ["Table 2", "results/run.log"], "status": "executed"}
+  ],
+  "coverage": {"prior_work_groups": 2, "works_cited": 3, "gaps": 1, "contributions": 1},
+  "uncertainty": [],
+  "gaps": [],
+  "sources": [{"file": "demo", "method": "合成示例，仅演示接口"}],
+  "change_log": [{"step": 4, "action": "为 1 条 contribution 补图表锚点"}]
+}
